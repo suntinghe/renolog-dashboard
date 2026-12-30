@@ -41,11 +41,26 @@ h1{font-size:19px;font-weight:700;letter-spacing:.3px}
 .btn svg{width:14px;height:14px}
 .btn.ghost{background:var(--card);color:var(--acc);border-color:var(--acc)}
 .btn.ghost:hover{background:var(--acc-soft);color:#a44f2e}
+/* ---------- 房源切换栏 ---------- */
+.housebar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 4px}
+.hcard{background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:13px 16px;cursor:pointer;
+  transition:.15s;text-align:left;font-family:inherit;box-shadow:var(--shadow);position:relative}
+.hcard:hover{border-color:#d6c9ba;transform:translateY(-1px)}
+.hcard.on{border-color:var(--acc);background:linear-gradient(120deg,#fff 60%,var(--acc-soft))}
+.hcard .hc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hcard .hc-name{font-size:15px;font-weight:800;color:var(--ink)}
+.hcard .hc-tag{font-size:11px;color:var(--mut);background:var(--line2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.hcard.on .hc-tag{background:var(--acc-soft);color:var(--acc)}
+.hcard .hc-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
+.hcard .hc-amt{font-size:19px;font-weight:800;color:var(--acc)}
+.hcard .hc-stage{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcard .hc-date{font-size:11px;color:var(--faint);margin-top:5px}
 /* ---------- 页签 ---------- */
-.tabs{display:inline-flex;background:#ece7df;border-radius:11px;padding:4px;margin:18px 0 16px}
+.tabs{display:inline-flex;background:#ece7df;border-radius:11px;padding:4px;margin:16px 0 16px}
 .tab{border:none;background:transparent;padding:7px 22px;border-radius:8px;font-size:14px;color:var(--mut);
   cursor:pointer;font-weight:600;font-family:inherit;transition:.15s}
 .tab.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+@media (max-width:720px){.housebar{grid-template-columns:1fr}}
 /* ---------- 通用卡片 ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
 .card h2{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
@@ -114,6 +129,7 @@ h2::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--a
 .ritem .ra b{color:var(--acc)}
 /* ---------- 明细 ---------- */
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.house-chip{font-size:12.5px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:4px 12px;white-space:nowrap}
 .toolbar select,.toolbar input{border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-size:13px;
   font-family:inherit;background:#fff;color:var(--ink);outline:none}
 .toolbar input{flex:1;min-width:180px;max-width:300px}
@@ -152,7 +168,26 @@ td .clamp::after{background:linear-gradient(rgba(255,255,255,0),#fff)}
 tr:hover td .clamp::after{background:linear-gradient(rgba(255,255,255,0),#fbf9f6)}
 .photo-link{color:var(--acc);text-decoration:none;font-size:12px}
 .empty{color:var(--faint);text-align:center;padding:30px 0}
-/* ---------- 底部 ---------- */
+/* ---------- 三套总览对比 ---------- */
+.cmp-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.cmp-col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;border-top:3px solid var(--acc)}
+.cmp-col:hover{transform:translateY(-2px);box-shadow:0 4px 18px rgba(60,50,40,.1)}
+.cmp-col h3{font-size:16px;font-weight:800;margin-bottom:2px;display:flex;align-items:center;justify-content:space-between}
+.cmp-col h3 span{font-size:11px;font-weight:500;color:var(--mut)}
+.cmp-col .cc-amt{font-size:26px;font-weight:800;color:var(--acc);margin:10px 0 2px}
+.cmp-col .cc-sub{font-size:12px;color:var(--mut);margin-bottom:12px}
+.cmp-col .cc-row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-top:1px dashed var(--line2)}
+.cmp-col .cc-row b{font-weight:700}
+.cmp-col .cc-bar{height:8px;background:var(--line2);border-radius:4px;overflow:hidden;margin-top:6px}
+.cmp-col .cc-bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:660px}
+table.cmp th,table.cmp td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+table.cmp th{font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line)}
+table.cmp td.r,table.cmp th.r{text-align:right}
+table.cmp .sum td{background:var(--acc-soft);font-weight:800;color:var(--ink);border-top:1.5px solid var(--line);border-bottom:none}
+table.cmp .cname{font-weight:700;cursor:pointer;color:var(--acc)}
+@media (max-width:920px){.cmp-grid{grid-template-columns:1fr}}
 footer{margin-top:22px;color:var(--faint);font-size:12px;text-align:center;line-height:1.8}
 footer b{color:var(--mut)}
 /* ---------- 杂项 ---------- */
@@ -190,8 +225,8 @@ footer b{color:var(--mut)}
     <div class="brand">
       <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h6v-5h2v5h6v-8h3z"/></svg></div>
       <div class="brand-t">
-        <h1>东峦郡 7#302 · 装修日志</h1>
-        <div class="sub">只读仪表盘 · 数据来自《东峦郡7#302装修日志.xlsx》</div>
+        <h1>东峦郡 · 三套房装修日志</h1>
+        <div class="sub">只读仪表盘 · 7#302 / 7#806 / 10#1406 · 数据来自三份 Excel 日志</div>
       </div>
     </div>
     <div class="top-actions">
@@ -202,16 +237,29 @@ footer b{color:var(--mut)}
     </div>
   </header>
 
+  <div class="housebar" id="houseBar"></div>
+
   <nav class="tabs">
-    <button class="tab on" data-tab="ov">概览</button>
+    <button class="tab on" data-tab="cmp">三套总览</button>
+    <button class="tab" data-tab="ov">单套概览</button>
     <button class="tab" data-tab="dt">明细日志</button>
   </nav>
 
   <div id="errBand" class="err-band" hidden></div>
 
   <main>
-    <!-- ================= 概览 ================= -->
-    <section id="tab-ov">
+    <!-- ================= 三套总览对比 ================= -->
+    <section id="tab-cmp">
+      <div id="cmpSummary"></div>
+      <div class="cmp-grid" id="cmpGrid"></div>
+      <div class="card">
+        <h2>三套对比 <span class="tag">点击房源名进入单套</span></h2>
+        <div class="tablewrap" id="cmpTable"></div>
+      </div>
+    </section>
+
+    <!-- ================= 单套概览 ================= -->
+    <section id="tab-ov" hidden>
       <div class="card status" id="statusCard"></div>
       <div class="kpis" id="kpis"></div>
 
@@ -246,6 +294,7 @@ footer b{color:var(--mut)}
     <section id="tab-dt" hidden>
       <div class="card">
         <div class="toolbar">
+          <span class="house-chip" id="dtHouse"></span>
           <select id="fType"></select>
           <input id="fSearch" type="search" placeholder="搜索：内容 / 材料 / 备注 / 付款类型…">
           <span class="tsum num" id="filterSum"></span>
@@ -256,7 +305,7 @@ footer b{color:var(--mut)}
   </main>
 
   <footer>
-    本页面为<b>只读展示</b>，绝不修改 Excel 文件 · 推荐点「<b>关联实时 Excel</b>」授权一次，之后 Excel 有更新，刷新网页即自动读取最新数据<br>
+    本页面为<b>只读展示</b>，绝不修改 Excel 文件 · 三套房源集中管理，点击上方房源卡片即可切换<br>
     <span id="footMeta"></span> · <a href="#" id="resetBtn" style="color:var(--mut);text-decoration:underline">清除本地缓存、恢复内置快照</a>
   </footer>
 </div>
@@ -291,7 +340,7 @@ a=bw(aw(t.messages[0].data)[1][0].data);n=Pw({deps:[1],location:r[a].location,ty
 t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="array";return R(a)}var n=0;if(t.sheet){if(typeof t.sheet=="number")n=t.sheet;else n=e.SheetNames.indexOf(t.sheet);if(!e.SheetNames[n])throw new Error("Sheet not found: "+t.sheet+" : "+typeof t.sheet)}switch(t.bookType||"xlsb"){case"xml":;case"xlml":return Ek(Ug(e,t),t);case"slk":;case"sylk":return Ek(Ql.from_sheet(e.Sheets[e.SheetNames[n]],t,e),t);case"htm":;case"html":return Ek(Sb(e.Sheets[e.SheetNames[n]],t),t);case"txt":return Ck(Uk(e.Sheets[e.SheetNames[n]],t),t);case"csv":return Ek(Mk(e.Sheets[e.SheetNames[n]],t),t,"\ufeff");case"dif":return Ek(eo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"dbf":return _k(ql.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"prn":return Ek(to.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"rtf":return Ek(Ko(e.Sheets[e.SheetNames[n]],t),t);case"eth":return Ek(ro.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"fods":return Ek(Hb(e,t),t);case"wk1":return _k(no.sheet_to_wk1(e.Sheets[e.SheetNames[n]],t),t);case"wk3":return _k(no.book_to_wk3(e,t),t);case"biff2":if(!t.biff)t.biff=2;case"biff3":if(!t.biff)t.biff=3;case"biff4":if(!t.biff)t.biff=4;return _k(kb(e,t),t);case"biff5":if(!t.biff)t.biff=5;case"biff8":;case"xla":;case"xls":if(!t.biff)t.biff=8;return yk(e,t);case"xlsx":;case"xlsm":;case"xlam":;case"xlsb":;case"numbers":;case"ods":return kk(e,t);default:throw new Error("Unrecognized bookType |"+t.bookType+"|");}}function Ok(e){if(e.bookType)return;var r={xls:"biff8",htm:"html",slk:"sylk",socialcalc:"eth",Sh33tJS:"WTF"};var t=e.file.slice(e.file.lastIndexOf(".")).toLowerCase();if(t.match(/^\.[a-z]+$/))e.bookType=t.slice(1);e.bookType=r[e.bookType]||e.bookType}function Ik(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return xk(e,a)}function Rk(e,r,t){var a=t||{};a.type="file";a.file=r;Ok(a);return Sk(e,a)}function Nk(e,r,t,a){var n=t||{};n.type="file";n.file=e;Ok(n);n.type="buffer";var i=a;if(!(i instanceof Function))i=t;return er.writeFile(e,xk(r,n),i)}function Fk(e,r,t,a,n,i,s){var f=Wa(t);var l=s.defval,o=s.raw||!Object.prototype.hasOwnProperty.call(s,"raw");var c=true,h=e["!data"]!=null;var u=n===1?[]:{};if(n!==1){if(Object.defineProperty)try{Object.defineProperty(u,"__rowNum__",{value:t,enumerable:false})}catch(d){u.__rowNum__=t}else u.__rowNum__=t}if(!h||e["!data"][t])for(var v=r.s.c;v<=r.e.c;++v){var p=h?(e["!data"][t]||[])[v]:e[a[v]+f];if(p==null||p.t===undefined){if(l===undefined)continue;if(i[v]!=null){u[i[v]]=l}continue}var m=p.v;switch(p.t){case"z":if(m==null)break;continue;case"e":m=m==0?null:void 0;break;case"s":;case"b":;case"n":if(!p.z||!Le(p.z))break;m=vr(m);if(typeof m=="number")break;case"d":if(!(s&&(s.UTC||s.raw===false)))m=Fr(new Date(m));break;default:throw new Error("unrecognized type "+p.t);}if(i[v]!=null){if(m==null){if(p.t=="e"&&m===null)u[i[v]]=null;else if(l!==undefined)u[i[v]]=l;else if(o&&m===null)u[i[v]]=null;else continue}else{u[i[v]]=(p.t==="n"&&typeof s.rawNumbers==="boolean"?s.rawNumbers:o)?m:tn(p,m,s)}if(m!=null)c=false}}return{row:u,isempty:c}}function Dk(e,r){if(e==null||e["!ref"]==null)return[];var t={t:"n",v:0},a=0,n=1,i=[],s=0,f="";var l={s:{r:0,c:0},e:{r:0,c:0}};var o=r||{};var c=o.range!=null?o.range:e["!ref"];if(o.header===1)a=1;else if(o.header==="A")a=2;else if(Array.isArray(o.header))a=3;else if(o.header==null)a=0;switch(typeof c){case"string":l=en(c);break;case"number":l=en(e["!ref"]);l.s.r=c;break;default:l=c;}if(a>0)n=0;var h=Wa(l.s.r);var u=[];var d=[];var v=0,p=0;var m=e["!data"]!=null;var g=l.s.r,b=0;var w={};if(m&&!e["!data"][g])e["!data"][g]=[];var k=o.skipHidden&&e["!cols"]||[];var A=o.skipHidden&&e["!rows"]||[];for(b=l.s.c;b<=l.e.c;++b){if((k[b]||{}).hidden)continue;u[b]=$a(b);t=m?e["!data"][g][b]:e[u[b]+h];switch(a){case 1:i[b]=b-l.s.c;break;case 2:i[b]=u[b];break;case 3:i[b]=o.header[b-l.s.c];break;default:if(t==null)t={w:"__EMPTY",t:"s"};f=s=tn(t,null,o);p=w[s]||0;if(!p)w[s]=1;else{do{f=s+"_"+p++}while(w[f]);w[s]=p;w[f]=1}i[b]=f;}}for(g=l.s.r+n;g<=l.e.r;++g){if((A[g]||{}).hidden)continue;var T=Fk(e,l,g,u,a,i,o);if(T.isempty===false||(a===1?o.blankrows!==false:!!o.blankrows))d[v++]=T.row}d.length=v;return d}var Pk=/"/g;function Lk(e,r,t,a,n,i,s,f,l){var o=true;var c=[],h="",u=Wa(t);var d=e["!data"]!=null;var v=d&&e["!data"][t]||[];for(var p=r.s.c;p<=r.e.c;++p){if(!a[p])continue;var m=d?v[p]:e[a[p]+u];if(m==null)h="";else if(m.v!=null){o=false;h=""+(l.rawNumbers&&m.t=="n"?m.v:tn(m,null,l));for(var g=0,b=0;g!==h.length;++g)if((b=h.charCodeAt(g))===n||b===i||b===34||l.forceQuotes){h='"'+h.replace(Pk,'""')+'"';break}if(h=="ID"&&f==0&&c.length==0)h='"ID"'}else if(m.f!=null&&!m.F){o=false;h="="+m.f;if(h.indexOf(",")>=0)h='"'+h.replace(Pk,'""')+'"'}else h="";c.push(h)}if(l.strip)while(c[c.length-1]==="")--c.length;if(l.blankrows===false&&o)return null;return c.join(s)}function Mk(e,r){var t=[];var a=r==null?{}:r;if(e==null||e["!ref"]==null)return"";var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=0;for(var p=n.s.r;p<=n.e.r;++p){if((u[p]||{}).hidden)continue;o=Lk(e,n,p,c,s,l,i,v,a);if(o==null){continue}if(o||a.blankrows!==false)t.push((v++?f:"")+o)}return t.join("")}function Uk(e,r){if(!r)r={};r.FS="\t";r.RS="\n";var t=Mk(e,r);if(typeof a=="undefined"||r.type=="string")return t;var n=a.utils.encode(1200,t,"str");return String.fromCharCode(255)+String.fromCharCode(254)+n}function Bk(e,r){var t="",a,n="";if(e==null||e["!ref"]==null)return[];var i=en(e["!ref"]),s="",f=[],l;var o=[];var c=e["!data"]!=null;for(l=i.s.c;l<=i.e.c;++l)f[l]=$a(l);for(var h=i.s.r;h<=i.e.r;++h){s=Wa(h);for(l=i.s.c;l<=i.e.c;++l){t=f[l]+s;a=c?(e["!data"][h]||[])[l]:e[t];n="";if(a===undefined)continue;else if(a.F!=null){t=a.F;if(!a.f)continue;n=a.f;if(t.indexOf(":")==-1)t=t+":"+t}if(a.f!=null)n=a.f;else if(r&&r.values===false)continue;else if(a.t=="z")continue;else if(a.t=="n"&&a.v!=null)n=""+a.v;else if(a.t=="b")n=a.v?"TRUE":"FALSE";else if(a.w!==undefined)n="'"+a.w;else if(a.v===undefined)continue;else if(a.t=="s")n="'"+a.v;else n=""+a.v;o[o.length]=t+"="+n}}return o}function Wk(e,r,t){var a=t||{};var n=e?e["!data"]!=null:a.dense;if(b!=null&&n==null)n=b;var i=+!a.skipHeader;var s=e||{};if(!e&&n)s["!data"]=[];var f=0,l=0;if(s&&a.origin!=null){if(typeof a.origin=="number")f=a.origin;else{var o=typeof a.origin=="string"?Ka(a.origin):a.origin;f=o.r;l=o.c}}var c={s:{c:0,r:0},e:{c:l,r:f+r.length-1+i}};if(s["!ref"]){var h=en(s["!ref"]);c.e.c=Math.max(c.e.c,h.e.c);c.e.r=Math.max(c.e.r,h.e.r);if(f==-1){f=h.e.r+1;c.e.r=f+r.length-1+i}}else{if(f==-1){f=0;c.e.r=r.length-1+i}}var u=a.header||[],d=0;var v=[];r.forEach(function(e,r){if(n&&!s["!data"][f+r+i])s["!data"][f+r+i]=[];if(n)v=s["!data"][f+r+i];ir(e).forEach(function(t){if((d=u.indexOf(t))==-1)u[d=u.length]=t;var o=e[t];var c="z";var h="";var p=n?"":$a(l+d)+Wa(f+r+i);var m=n?v[l+d]:s[p];if(o&&typeof o==="object"&&!(o instanceof Date)){if(n)v[l+d]=o;else s[p]=o}else{if(typeof o=="number")c="n";else if(typeof o=="boolean")c="b";else if(typeof o=="string")c="s";else if(o instanceof Date){c="d";if(!a.UTC)o=Dr(o);if(!a.cellDates){c="n";o=dr(o)}h=m!=null&&m.z&&Le(m.z)?m.z:a.dateNF||q[14]}else if(o===null&&a.nullError){c="e";o=0}if(!m){if(!n)s[p]=m={t:c,v:o};else v[l+d]=m={t:c,v:o}}else{m.t=c;m.v=o;delete m.w;delete m.R;if(h)m.z=h}if(h)m.z=h}})});c.e.c=Math.max(c.e.c,l+u.length-1);var p=Wa(f);if(n&&!s["!data"][f])s["!data"][f]=[];if(i)for(d=0;d<u.length;++d){if(n)s["!data"][f][d+l]={t:"s",v:u[d]};else s[$a(d+l)+p]={t:"s",v:u[d]}}s["!ref"]=Ja(c);return s}function zk(e,r){return Wk(null,e,r)}function Hk(e,r,t){if(typeof r=="string"){if(e["!data"]!=null){var a=Ka(r);if(!e["!data"][a.r])e["!data"][a.r]=[];return e["!data"][a.r][a.c]||(e["!data"][a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return Hk(e,Ya(r));return Hk(e,$a(t||0)+Wa(r))}function Vk(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function $k(e,r){var t={SheetNames:[],Sheets:{}};if(e)Xk(t,e,r||"Sheet1");return t}function Xk(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0&&t.length<32){var i=t.match(/\d+$/);n=i&&+i[0]||0;var s=i&&t.slice(0,i.index)||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Fm(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function Gk(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=Vk(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function jk(e,r){e.z=r;return e}function Kk(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function Yk(e,r,t){return Kk(e,"#"+r,t)}function Zk(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function Jk(e,r,t,a){var n=typeof r!="string"?r:en(r);var i=typeof r=="string"?r:Ja(r);for(var s=n.s.r;s<=n.e.r;++s)for(var f=n.s.c;f<=n.e.c;++f){var l=Hk(e,s,f);l.t="n";l.F=i;delete l.v;if(s==n.s.r&&f==n.s.c){l.f=t;if(a)l.D=true}}var o=Za(e["!ref"]);if(o.s.r>n.s.r)o.s.r=n.s.r;if(o.s.c>n.s.c)o.s.c=n.s.c;if(o.e.r<n.e.r)o.e.r=n.e.r;if(o.e.c<n.e.c)o.e.c=n.e.c;e["!ref"]=Ja(o);return e}var qk={encode_col:$a,encode_row:Wa,encode_cell:Ya,encode_range:Ja,decode_col:Va,decode_row:Ba,split_cell:ja,decode_cell:Ka,decode_range:Za,format_cell:tn,sheet_new:nn,sheet_add_aoa:sn,sheet_add_json:Wk,sheet_add_dom:xb,aoa_to_sheet:fn,json_to_sheet:zk,table_to_sheet:Ob,table_to_book:Ib,sheet_to_csv:Mk,sheet_to_txt:Uk,sheet_to_json:Dk,sheet_to_html:Sb,sheet_to_formulae:Bk,sheet_to_row_object_array:Dk,sheet_get_cell:Hk,book_new:$k,book_append_sheet:Xk,book_set_sheet_visibility:Gk,cell_set_number_format:jk,cell_set_hyperlink:Kk,cell_set_internal_link:Yk,cell_add_comment:Zk,sheet_set_array_formula:Jk,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};var Qk;function eA(e){Qk=e}function rA(e,r){var t=Qk();var a=r==null?{}:r;if(e==null||e["!ref"]==null){t.push(null);return t}var n=en(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",l=f.charCodeAt(0);var o="",c=[];var h=a.skipHidden&&e["!cols"]||[];var u=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)c[d]=$a(d);var v=n.s.r;var p=false,m=0;t._read=function(){if(!p){p=true;return t.push("\ufeff")}while(v<=n.e.r){++v;if((u[v-1]||{}).hidden)continue;o=Lk(e,n,v-1,c,s,l,i,m,a);if(o!=null){if(o||a.blankrows!==false)return t.push((m++?f:"")+o)}}return t.push(null)};return t}function tA(e,r){var t=Qk();var a=r||{};var n=a.header!=null?a.header:yb;var i=a.footer!=null?a.footer:Eb;t.push(n);var s=Za(e["!ref"]);t.push(_b(e,s,a));var f=s.s.r;var l=false;t._read=function(){if(f>s.e.r){if(!l){l=true;t.push("</table>"+i)}return t.push(null)}while(f<=s.e.r){t.push(Tb(e,s,f,a));++f;break}};return t}function aA(e,r){var t=Qk({objectMode:true});if(e==null||e["!ref"]==null){t.push(null);return t}var a={t:"n",v:0},n=0,i=1,s=[],f=0,l="";var o={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var h=c.range!=null?c.range:e["!ref"];if(c.header===1)n=1;else if(c.header==="A")n=2;else if(Array.isArray(c.header))n=3;switch(typeof h){case"string":o=en(h);break;case"number":o=en(e["!ref"]);o.s.r=h;break;default:o=h;}if(n>0)i=0;var u=Wa(o.s.r);var d=[];var v=0;var p=e["!data"]!=null;var m=o.s.r,g=0;var b={};if(p&&!e["!data"][m])e["!data"][m]=[];var w=c.skipHidden&&e["!cols"]||[];var k=c.skipHidden&&e["!rows"]||[];for(g=o.s.c;g<=o.e.c;++g){if((w[g]||{}).hidden)continue;d[g]=$a(g);a=p?e["!data"][m][g]:e[d[g]+u];switch(n){case 1:s[g]=g-o.s.c;break;case 2:s[g]=d[g];break;case 3:s[g]=c.header[g-o.s.c];break;default:if(a==null)a={w:"__EMPTY",t:"s"};l=f=tn(a,null,c);v=b[f]||0;if(!v)b[f]=1;else{do{l=f+"_"+v++}while(b[l]);b[f]=v;b[l]=1}s[g]=l;}}m=o.s.r+i;t._read=function(){while(m<=o.e.r){if((k[m-1]||{}).hidden)continue;var r=Fk(e,o,m,d,n,s,c);++m;if(r.isempty===false||(n===1?c.blankrows!==false:!!c.blankrows)){t.push(r.row);return}}return t.push(null)};return t}function nA(e,r){var t=Qk();var a=r==null?{}:r;var n=+a.stride||10;if(!e.SSF)e.SSF=Ar(q);if(e.SSF){$e();Ve(e.SSF);a.revssf=lr(e.SSF);a.revssf[e.SSF[65535]]=0;a.ssf=e.SSF;a.cellXfs=[];Tv(a.cellXfs,{},{revssf:{General:0}})}e.SheetNames.forEach(function(r){var t=e.Sheets[r];if(!t||!t["!ref"])return;var n=Za(t["!ref"]);var i=t["!data"]!=null;var s=i?t["!data"]:[];var f={r:0,c:0};for(var l=n.s.r;l<=n.e.r;++l){f.r=l;if(i&&!s[l])continue;for(var o=n.s.c;o<=n.e.c;++o){f.c=o;var c=i?s[l][o]:t[$a(o)+Wa(l)];if(!c)continue;if(c.t=="d"&&c.z==null){c=Ar(c);c.z=q[14]}void Tv(a.cellXfs,c,a)}}});var i=xg(e,a);var s=0,f=0,l=e.Sheets[e.SheetNames[f]],o=en(l),c=-1,h=false;var u=[],d=0,v=false,p=[],m={r:0,c:0};t._read=function(){switch(s){case 0:{s=1;t.push(at);t.push("<Workbook"+Ut({xmlns:Gt.ss,"xmlns:o":Gt.o,"xmlns:x":Gt.x,"xmlns:ss":Gt.ss,"xmlns:dt":Gt.dt,"xmlns:html":Gt.html})+">")}break;case 1:{s=2;t.push(_g(e,a));t.push(Sg(e,a))}break;case 2:{s=3;t.push(i);t.push(Ig(e,a))}break;case 3:{h=false;if(f>=e.SheetNames.length){s=-1;t.push("");break}t.push("<Worksheet"+Ut({"ss:Name":bt(e.SheetNames[f])})+">");l=e.Sheets[e.SheetNames[f]];if(!l){t.push("</Worksheet>");return void++f}var r=Rg(l,a,f,e);if(r.length)t.push("<Names>"+r+"</Names>");if(!l["!ref"])return s=5;o=en(l["!ref"]);c=o.s.r;s=4}break;case 4:{if(c<0||c>o.e.r){if(h)t.push("</Table>");return void(s=5)}if(c<=o.s.r){if(l["!cols"])l["!cols"].forEach(function(e,r){oc(e);var a=!!e.width;var n=kv(r,e);var i={"ss:Index":r+1};if(a)i["ss:Width"]=nc(n.width);if(e.hidden)i["ss:Hidden"]="1";if(!h){h=true;t.push("<Table>")}t.push(Bt("Column",null,i))});v=l["!data"]!=null;if(v)p=l["!data"];m.r=m.c=0}for(var g=0;c<=o.e.r&&g<n;++c,++g){var b=[Pg(c,(l["!rows"]||[])[c])];m.r=c;if(!(v&&!p[c]))for(var w=o.s.c;w<=o.e.c;++w){m.c=w;var k=false;for(d=0;d!=u.length;++d){if(u[d].s.c>w)continue;if(u[d].s.r>c)continue;if(u[d].e.c<w)continue;if(u[d].e.r<c)continue;if(u[d].s.c!=w||u[d].s.r!=c)k=true;break}if(k)continue;var A=$a(w)+Wa(c),T=v?p[c][w]:l[A];b.push(Dg(T,A,l,a,f,e,m))}b.push("</Row>");if(!h){h=true;t.push("<Table>")}t.push(b.join(""))}}break;case 5:{t.push(Ng(l,a,f,e));if(l&&l["!autofilter"])t.push('<AutoFilter x:Range="'+nu(qa(l["!autofilter"].ref),{r:0,c:0})+'" xmlns="urn:schemas-microsoft-com:office:excel"></AutoFilter>');t.push("</Worksheet>");f++;c=-1;return void(s=3)};case-1:{s=-2;t.push("</Workbook>")}break;case-2:t.push(null);break;}};return t}var iA={to_json:aA,to_html:tA,to_csv:rA,to_xlml:nA,set_readable:eA};if(typeof Kg!=="undefined")e.parse_xlscfb=Kg;e.parse_zip=nk;e.read=mk;e.readFile=gk;e.readFileSync=gk;e.write=xk;e.writeFile=Ik;e.writeFileSync=Ik;e.writeFileAsync=Nk;e.utils=qk;e.writeXLSX=Sk;e.writeFileXLSX=Rk;e.set_fs=rr;e.set_cptable=g;e.SSF=Xe;if(typeof iA!=="undefined")e.stream=iA;if(typeof Qe!=="undefined")e.CFB=Qe;if(typeof require!=="undefined"){var sA=undefined;if((sA||{}).Readable)eA(sA.Readable);try{er=undefined}catch(au){}}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 
 </script>
-<script>window.RENOLOG_SNAPSHOT={"generatedAt":"2026-12-30T06:45:21.509Z","sourceFile":"东峦郡7#302装修日志.xlsx","rows":[["2026-10-21","拆除","开始打拆",null,null,0,null,"拆除一天没结束",null],["2026-10-22","拆除","打拆收尾",350,null,null,null,"早上打拆结束",null],["2026-10-22","泥工","放样，砌地梁模",null,"红砖1200片、水泥8袋、沙子1.5方(30袋)、石子2袋、钢筋、1.8m门梁1条、1.1m门梁3条、1.7m钢筋5条、40cm拉墙筋25条、扫把1把、植筋胶1支",null,"未付款","下午来放样，材料未全部进场，无法直接倒地梁。\n货款10-26已结清。",null],["2026-10-23","泥工","浇筑地梁、砌墙",null,null,null,null,"早上先倒地梁，先砌卧室北墙，砌到门梁位置停止，然后接着砌卫生间的墙，也只砌一半高，余料用在厨房墙，砌了一两层",null],["2026-10-24","泥工","砌墙、放门梁、斜砌封顶",null,"红砖180片、水泥1袋、沙子10包、50cm钢筋8条",null,"未付款","基本封顶斜砌了，明天计划抹灰。\n货款10-26已结清。",null],["2026-10-25","泥工","砌墙收尾、挂钢丝网、抹灰",1768,"挂网材料：热镀锌钢丝网、辅材",40,"全款","昨天晚上剩下卫生间南墙一点封顶，早上全部封顶结束，挂网抹灰今天全部结束，自此泥工工作完工",null],["2026-10-26","其他","新砌墙洒水养护",null,null,1285,"全款","结清许姐水泥店货款\n养护两遍",null],["2026-10-27","其他","新砌墙洒水养护",null,null,null,null,"养护两遍",null],["2026-10-28","其他","新砌墙洒水养护",null,null,null,null,"养护两遍",null],["2026-10-29","其他","新砌墙洒水养护",null,null,null,null,"养护一遍",null],["2026-10-30","其他","新砌墙洒水养护",null,null,null,null,"养护两遍",null],["2026-10-31","其他","新砌墙洒水养护",null,null,null,null,"养护一遍",null],["2026-11-02","水电工","放样",null,null,null,null,"确认开关、插座、灯位置",null],["2026-11-03","水电工","开槽、开材料清单、清槽",null,"东峦郡7栋302单元\n红色:86拼接盒39个，20电管30条，16电管3条，20罗接80粒，16罗接3粒，蓝色:86拼接盒1个，20电管4条，20罗接3个，加宽电胶布3粒，8厘黄腊管3条，10厘黄腊管3条，高德堵漏王3包，八角灯座5个，一开:5个，五孔插座1个，28瓦LED灯4个，130切割片1片，20不锈钢连排骑马卡3条，20不锈钢骑马卡1包，电线润滑剂1\n瓶瓦排水:，75管0.6米，50管5米，50*45弯4个，50弯头7个，50*75平底弯头2个，50斜三通2个，50顺三通1个，75*40直接1个，50管保护盖4个，75个保护盖3个，电线:1.5线，红，蓝，黄各1捆，\n2.5线，红1捆，蓝1捆，地线1捆4平方线:红蓝各1捆\n网络线22米，2*1.5红黑线3\n米，PPR:管25管15米，20管36米，25双活接球阀1个，25大弧弯4个，25弯头3个，25过桥弯2个，25三通2个，25直接2个，25*20三通3个，25*20直接2个，25*45弯2个，25*1/2内三通1个，25*1/2内弯头1个，20大弧弯20个，20直角弯3个，20直接3个，20三通5个，20*45弯5个，20过桥弯3个，20*1/2内弯头8个，20*1/2内三通2个，20*1/2连体弯头1个，15堵头13个，15内接2个，40软管1条，生料带2个，硬塑料扫把1个，不锈钢畚斗1个。\n加110*50斜三通1个，110加长伸缩节1个，110管60公分，50*45弯检修口1个",4400,"全款","水电材料全部进场",null],["2026-11-03","保洁","清垃圾",100,null,null,null,"开槽后，找做卫生的清垃圾",null],["2026-11-04","水电工","布管、布线",null,"沙子10袋，水泥2袋",null,null,null,null],["2026-11-04","其他","钻孔",120,null,null,null,null,null],["2026-11-05","水电工","布线、封槽、改管",1900,null,null,null,"还剩尾款1000未付，装完灯后付",null],["2026-11-08","其他","下水管道包隔音棉",null,"阻尼片、隔音棉",null,74.1,"未用完",null],["2026-11-09","安装","窗户吊装",null,"水泥5袋",null,null,null,null],["2026-11-10","安装","封窗",null,"MZ110门窗(保安吊装费600)",5236,"全款",null,null],["2026-11-12","瓦工","阳台、卫生间找平",null,"水泥7袋、沙子30包\n京东雨虹飞鱼 淋浴房地漏*1+普通地漏*2+洗衣机专用密封地漏*1=116.39\n瓷砖进场，瓦工下材料单",116.39,null,"地漏货款已支付",null],["2026-11-14","瓦工","贴地砖、刷防水",null,"雨虹飞鱼水槽335，聚酯布10",345,null,null,null],["2026-11-15","水电工","恢复空调排水管",100,"50下缩直接*1、50直接*1、50加长伸缩节*1、50管3米、50管堵帽*1、50管箍*1、管钉*1\n亿固瓷砖胶G200*30",27,null,null,null],["2026-11-16","瓦工","卫生间、阳台放水做闭水试验",null,"水泥4袋、沙子15包",null,null,null,null],["2026-11-18","瓦工","闭水试验结束，贴卫生间墙砖，阳台地砖",null,null,null,null,null,null],["2026-11-19","瓦工","卫生间铺地砖、淋浴房下沉、阳台贴砖",null,"沙子5袋",null,null,null,null],["2026-11-20","瓦工","阳台贴砖、厨房砌灶台",null,null,null,null,null,null],["2026-11-21","瓦工","阳台铺贴完毕，厨房只剩燃气管道那",null,null,null,null,null,null],["2026-11-22","安装","燃气上门改管、装燃气表",420,"许姐水泥沙 第二次结算",913,null,null,null],["2026-11-23","瓦工","贴瓷砖扫尾、清垃圾、退瓷砖",5400,null,null,null,null,null],["2026-11-27","其他",null,null,"木工吊顶材料",762,"全款","2026-12-10 已结清",null],["2026-11-28","木工","吊顶",null,null,null,null,null,null],["2026-11-29","木工","吊顶",null,null,null,null,null,null],["2026-11-30","木工","吊顶",null,null,null,null,null,null],["2026-12-01","木工","吊顶",1250,null,null,null,null,null],["2026-12-03","其他","美缝，孔师傅",null,"马贝1k、潜水艇止逆阀",105,null,null,null],["2026-12-04","其他","美缝(包工包料)",1000,null,null,null,null,null],["2026-12-09","油工","油工进场，填缝、刷界面剂、安装阴阳角条",null,"楼下五金店补了10条阴角条",10,null,null,null],["2026-12-15","其他","全屋定制柜到货进场",null,null,5800,null,null,null],["2026-12-16","安装","全屋定制柜安装",null,null,null,null,null,null],["2026-12-17","安装","全屋定制柜安装",null,null,-968,null,"全屋定制柜有破损赔偿",null],["2026-12-20","安装","卧室门安装",null,null,750,null,null,null],["2026-12-20","油工","腻子",null,null,null,null,null,null],["2026-12-26","安装","卫生间门安装",null,null,600,null,null,null],["2026-12-27","油工","最后一遍腻子",null,null,null,null,null,null]],"workerNames":{"拆除":"张勇","泥工":"吴国明","水电工":"林谊雄","木工":"展锥","瓦工":"陈师傅","油工":"左师傅"}};</script>
+<script>window.RENOLOG_SNAPSHOT={"generatedAt":"2026-12-30T07:01:33.179Z","sourceFile":"三套装修日志","houses":[{"id":"7-302","name":"东峦郡 7#302","short":"7#302","file":"东峦郡7#302装修日志.xlsx","rows":[["2026-10-21","拆除","开始打拆",null,null,0,null,"拆除一天没结束",null],["2026-10-22","拆除","打拆收尾",350,null,null,null,"早上打拆结束",null],["2026-10-22","泥工","放样，砌地梁模",null,"红砖1200片、水泥8袋、沙子1.5方(30袋)、石子2袋、钢筋、1.8m门梁1条、1.1m门梁3条、1.7m钢筋5条、40cm拉墙筋25条、扫把1把、植筋胶1支",null,"未付款","下午来放样，材料未全部进场，无法直接倒地梁。\n货款10-26已结清。",null],["2026-10-23","泥工","浇筑地梁、砌墙",null,null,null,null,"早上先倒地梁，先砌卧室北墙，砌到门梁位置停止，然后接着砌卫生间的墙，也只砌一半高，余料用在厨房墙，砌了一两层",null],["2026-10-24","泥工","砌墙、放门梁、斜砌封顶",null,"红砖180片、水泥1袋、沙子10包、50cm钢筋8条",null,"未付款","基本封顶斜砌了，明天计划抹灰。\n货款10-26已结清。",null],["2026-10-25","泥工","砌墙收尾、挂钢丝网、抹灰",1768,"挂网材料：热镀锌钢丝网、辅材",40,"全款","昨天晚上剩下卫生间南墙一点封顶，早上全部封顶结束，挂网抹灰今天全部结束，自此泥工工作完工",null],["2026-10-26","其他","新砌墙洒水养护",null,null,1285,"全款","结清许姐水泥店货款\n养护两遍",null],["2026-10-27","其他","新砌墙洒水养护",null,null,null,null,"养护两遍",null],["2026-10-28","其他","新砌墙洒水养护",null,null,null,null,"养护两遍",null],["2026-10-29","其他","新砌墙洒水养护",null,null,null,null,"养护一遍",null],["2026-10-30","其他","新砌墙洒水养护",null,null,null,null,"养护两遍",null],["2026-10-31","其他","新砌墙洒水养护",null,null,null,null,"养护一遍",null],["2026-11-02","水电工","放样",null,null,null,null,"确认开关、插座、灯位置",null],["2026-11-03","水电工","开槽、开材料清单、清槽",null,"东峦郡7栋302单元\n红色:86拼接盒39个，20电管30条，16电管3条，20罗接80粒，16罗接3粒，蓝色:86拼接盒1个，20电管4条，20罗接3个，加宽电胶布3粒，8厘黄腊管3条，10厘黄腊管3条，高德堵漏王3包，八角灯座5个，一开:5个，五孔插座1个，28瓦LED灯4个，130切割片1片，20不锈钢连排骑马卡3条，20不锈钢骑马卡1包，电线润滑剂1\n瓶瓦排水:，75管0.6米，50管5米，50*45弯4个，50弯头7个，50*75平底弯头2个，50斜三通2个，50顺三通1个，75*40直接1个，50管保护盖4个，75个保护盖3个，电线:1.5线，红，蓝，黄各1捆，\n2.5线，红1捆，蓝1捆，地线1捆4平方线:红蓝各1捆\n网络线22米，2*1.5红黑线3\n米，PPR:管25管15米，20管36米，25双活接球阀1个，25大弧弯4个，25弯头3个，25过桥弯2个，25三通2个，25直接2个，25*20三通3个，25*20直接2个，25*45弯2个，25*1/2内三通1个，25*1/2内弯头1个，20大弧弯20个，20直角弯3个，20直接3个，20三通5个，20*45弯5个，20过桥弯3个，20*1/2内弯头8个，20*1/2内三通2个，20*1/2连体弯头1个，15堵头13个，15内接2个，40软管1条，生料带2个，硬塑料扫把1个，不锈钢畚斗1个。\n加110*50斜三通1个，110加长伸缩节1个，110管60公分，50*45弯检修口1个",4400,"全款","水电材料全部进场",null],["2026-11-03","保洁","清垃圾",100,null,null,null,"开槽后，找做卫生的清垃圾",null],["2026-11-04","水电工","布管、布线",null,"沙子10袋，水泥2袋",null,null,null,null],["2026-11-04","其他","钻孔",120,null,null,null,null,null],["2026-11-05","水电工","布线、封槽、改管",1900,null,null,null,"还剩尾款1000未付，装完灯后付",null],["2026-11-08","其他","下水管道包隔音棉",null,"阻尼片、隔音棉",null,74.1,"未用完",null],["2026-11-09","安装","窗户吊装",null,"水泥5袋",null,null,null,null],["2026-11-10","安装","封窗",null,"MZ110门窗(保安吊装费600)",5236,"全款",null,null],["2026-11-12","瓦工","阳台、卫生间找平",null,"水泥7袋、沙子30包\n京东雨虹飞鱼 淋浴房地漏*1+普通地漏*2+洗衣机专用密封地漏*1=116.39\n瓷砖进场，瓦工下材料单",116.39,null,"地漏货款已支付",null],["2026-11-14","瓦工","贴地砖、刷防水",null,"雨虹飞鱼水槽335，聚酯布10",345,null,null,null],["2026-11-15","水电工","恢复空调排水管",100,"50下缩直接*1、50直接*1、50加长伸缩节*1、50管3米、50管堵帽*1、50管箍*1、管钉*1\n亿固瓷砖胶G200*30",27,null,null,null],["2026-11-16","瓦工","卫生间、阳台放水做闭水试验",null,"水泥4袋、沙子15包",null,null,null,null],["2026-11-18","瓦工","闭水试验结束，贴卫生间墙砖，阳台地砖",null,null,null,null,null,null],["2026-11-19","瓦工","卫生间铺地砖、淋浴房下沉、阳台贴砖",null,"沙子5袋",null,null,null,null],["2026-11-20","瓦工","阳台贴砖、厨房砌灶台",null,null,null,null,null,null],["2026-11-21","瓦工","阳台铺贴完毕，厨房只剩燃气管道那",null,null,null,null,null,null],["2026-11-22","安装","燃气上门改管、装燃气表",420,"许姐水泥沙 第二次结算",913,null,null,null],["2026-11-23","瓦工","贴瓷砖扫尾、清垃圾、退瓷砖",5400,null,null,null,null,null],["2026-11-27","其他",null,null,"木工吊顶材料",762,"全款","2026-12-10 已结清",null],["2026-11-28","木工","吊顶",null,null,null,null,null,null],["2026-11-29","木工","吊顶",null,null,null,null,null,null],["2026-11-30","木工","吊顶",null,null,null,null,null,null],["2026-12-01","木工","吊顶",1250,null,null,null,null,null],["2026-12-03","其他","美缝，孔师傅",null,"马贝1k、潜水艇止逆阀",105,null,null,null],["2026-12-04","其他","美缝(包工包料)",1000,null,null,null,null,null],["2026-12-09","油工","油工进场，填缝、刷界面剂、安装阴阳角条",null,"楼下五金店补了10条阴角条",10,null,null,null],["2026-12-15","其他","全屋定制柜到货进场",null,null,5800,null,null,null],["2026-12-16","安装","全屋定制柜安装",null,null,null,null,null,null],["2026-12-17","安装","全屋定制柜安装",null,null,-968,null,"全屋定制柜有破损赔偿",null],["2026-12-20","安装","卧室门安装",null,null,750,null,null,null],["2026-12-20","油工","腻子",null,null,null,null,null,null],["2026-12-26","安装","卫生间门安装",null,null,600,null,null,null],["2026-12-27","油工","最后一遍腻子",null,null,null,null,null,null]],"workerNames":{"拆除":"张勇","泥工":"吴国明","水电工":"林谊雄","木工":"展锥","瓦工":"陈师傅","油工":"左师傅"}},{"id":"7-806","name":"东峦郡 7#806","short":"7#806","file":"东峦郡7#806装修日志.xlsx","rows":[["2026-11-27","泥工","倒卫生间反坎",null,"红砖1000片，水泥8袋，沙子30袋，石子2袋，1.1米门梁3条，1.7米钢筋6条，0.6米钢筋40条",null,null,null,null],["2026-11-28","泥工","砌墙",null,"水泥5包，沙子20包，红砖300",null,null,null,null],["2026-11-29","泥工","墙面抹灰",1559,null,null,"全款",null,null],["2026-11-30","其他","新砌墙洒水养护",null,null,null,null,null,null],["2026-12-01","其他","新砌墙洒水养护",null,null,null,null,null,null],["2026-12-02","其他","新砌墙洒水养护",null,null,null,null,null,null],["2026-12-03","其他","新砌墙洒水养护",null,null,null,null,null,null],["2026-12-12","水电工","电工进场放样",null,null,null,null,null,null],["2026-12-13","水电工","水电事务",null,null,null,null,null,null],["2026-12-14","水电工","水电事务",null,null,null,null,null,null],["2026-12-15","水电工","水电事务",null,null,null,null,null,null],["2026-12-16","水电工","水电事务",null,null,null,null,null,null],["2026-12-17","水电工","水电事务",null,null,null,null,null,null],["2026-12-18","水电工","水电事务",null,null,null,null,null,null],["2026-12-19","水电工","水电事务",null,null,null,null,null,null],["2026-12-20","水电工","水电事务",null,null,null,null,null,null],["2026-12-21","水电工","水电事务",null,null,null,null,null,null],["2026-12-22","水电工","水电事务",null,null,null,null,null,null],["2026-12-24","水电工","水电收尾",2000,"水电材料",2950,"全款","水电工总2700，先付2000",null],["2026-12-26","木工","木工进场，吊顶",null,null,null,null,null,null],["2026-12-26","其他","打孔",60,null,null,"全款",null,null]],"workerNames":{"泥工":"黄师傅","水电工":"庄师傅","木工":"展锥"}},{"id":"10-1406","name":"东峦郡 10#1406","short":"10#1406","file":"东峦郡10#1406装修日志.xlsx","rows":[["2026-11-27","泥工","倒卫生间反坎",null,"红砖1000片，水泥8袋，沙子30袋，石子2袋，1.1米门梁3条，1.7米钢筋6条，0.6米钢筋40条",null,null,null,null],["2026-11-28","泥工","砌墙",null,null,null,null,null,null],["2026-11-29","泥工","砌墙",null,"沙子20袋、水泥5袋，红砖400片、1.1米门梁2条",null,null,null,null],["2026-11-30","泥工","墙面抹灰",1713,null,null,null,null,null],["2026-12-01","其他","新砌墙洒水养护",null,null,null,null,null,null],["2026-12-02","其他","新砌墙洒水养护",null,null,null,null,null,null],["2026-12-03","其他","新砌墙洒水养护",null,null,null,null,null,null],["2026-12-04","其他","抬门3cm、新砌墙洒水养护",350,null,null,null,null,null],["2026-12-26","其他","打孔",100,null,null,null,null,null],["2026-12-27","水电工","开槽",null,null,null,null,null,null],["2026-12-29","保洁","开槽后清垃圾做卫生+阳台、卫生间打找平层",200,null,null,null,null,null]],"workerNames":{"泥工":"黄师傅","水电工":"林谊雄"}}]};</script>
 <script>
 /* 装修日志数据逻辑层：解析 + 统计（浏览器 / Node 通用） */
 (function (root, factory) {
@@ -513,7 +562,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   'use strict';
   var L = window.RenologLogic;
   var SNAPSHOT = window.RENOLOG_SNAPSHOT;
-  var LS_KEY = 'dongluan302-renolog-v1';
+  var LS_KEY = 'dongluan302-renolog-v3';
 
   var TYPE_COLORS = {
     '拆除': '#a15b4c', '泥工': '#cd8046', '其他': '#9a938b', '水电工': '#5382ab',
@@ -534,13 +583,35 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   var LINK_KEY = 'linked-file-handle';
   var CACHE_KEY = 'cache';
 
+  /* 多房源状态：houses 为各套数据，activeId 为当前单套视图选中的房源，view 为 'cmp'|'ov'|'dt' */
   var state = {
-    source: 'snapshot', fileName: '', importedAt: null,
-    raw: [], workerNames: {},
-    entries: [], stats: null,
+    houses: [], activeId: '', view: 'cmp',
+    source: 'snapshot', importedAt: null,
+    raw: [], workerNames: {}, entries: [], stats: null, /* 当前选中房源的投影，供原有渲染函数复用 */
     filters: { type: '', q: '' },
     persistOk: true, linkedHandle: null, linkNeedsAuth: null
   };
+  function activeHouse() {
+    for (var i = 0; i < state.houses.length; i++) if (state.houses[i].id === state.activeId) return state.houses[i];
+    return state.houses[0] || null;
+  }
+  /* 归一化任意来源（快照 / 缓存 / 导入 / 线上）为 houses 数组 */
+  function normalizeHouses(src) {
+    if (!src) return [];
+    if (Array.isArray(src.houses) && src.houses.length) {
+      return src.houses.map(function (h) {
+        return { id: h.id, name: h.name || h.id, short: h.short || h.id, file: h.file || '',
+          rows: h.rows || [], workerNames: h.workerNames || {} };
+      });
+    }
+    /* 兼容旧版单套结构 */
+    if (src.rows && src.rows.length) {
+      var base = (SNAPSHOT.houses && SNAPSHOT.houses[0]) || { id: '7-302', name: '东峦郡 7#302', short: '7#302', file: '' };
+      return [{ id: base.id, name: base.name, short: base.short, file: src.fileName || base.file,
+        rows: src.rows, workerNames: src.workerNames || {} }];
+    }
+    return [];
+  }
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -549,7 +620,7 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     try {
       var s = localStorage.getItem(LS_KEY);
       var o = s ? JSON.parse(s) : null;
-      return o && o.raw && o.raw.length ? o : null;
+      return o && ((o.houses && o.houses.length) || (o.raw && o.raw.length)) ? o : null;
     } catch (e) { return null; }
   }
   /* 写入并回读校验，确认真的落盘；返回是否成功 */
@@ -620,9 +691,10 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     fetch('./snapshot.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (o) {
-        if (o && o.rows && o.rows.length) {
+        var hs = normalizeHouses(o);
+        if (hs.length) {
           try { localStorage.removeItem(LS_KEY); } catch (e) {}
-          applyData({ raw: o.rows, workerNames: o.workerNames || {}, fileName: o.sourceFile || SNAPSHOT.sourceFile }, 'fetch', { silent: true });
+          applyData({ houses: hs }, 'fetch', { silent: true });
         }
       })
       .catch(function () { /* 拉取失败则继续用内置快照 */ });
@@ -632,75 +704,82 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   function loadInitial() {
     var cached = isHttp() ? null : lsLoad();
     if (cached) {
-      applyData({ raw: cached.raw, workerNames: cached.workerNames || {}, fileName: cached.fileName || '' }, 'import', { silent: true });
+      applyData({ houses: normalizeHouses(cached) }, 'import', { silent: true });
     } else {
-      applyData({ raw: SNAPSHOT.rows, workerNames: SNAPSHOT.workerNames || {}, fileName: SNAPSHOT.sourceFile }, 'snapshot', { silent: true });
+      applyData({ houses: normalizeHouses(SNAPSHOT) }, 'snapshot', { silent: true });
     }
     restoreAsync();
   }
 
   function restoreAsync() {
     if (isHttp()) { fetchLiveSnapshot(); return; }
-    /* 最高优先级：已关联的实时 Excel 文件，每次打开/刷新都从磁盘重读最新内容 */
-    idbGet(LINK_KEY).then(function (handle) {
-      if (!handle || typeof handle.getFile !== 'function') return false;
-      return handle.queryPermission({ mode: 'read' }).then(function (perm) {
-        if (perm !== 'granted') { state.linkNeedsAuth = handle; updateLinkBtn(); return true; }
-        return handle.getFile().then(function (file) { return file.arrayBuffer(); }).then(function (buf) {
-          var parsed = parseWorkbook(buf, handle.name || '已关联 Excel');
-          state.linkedHandle = handle;
-          applyData(parsed, 'link', { silent: true });
-          return true;
-        });
-      });
-    }).then(function (linkedDone) {
-      if (linkedDone) return;
-      /* 无有效关联：同步阶段用了快照时，再从 IndexedDB 缓存兜底恢复 */
-      if (state.source === 'snapshot') {
-        return idbGet(CACHE_KEY).then(function (c) {
-          if (c && c.raw && c.raw.length) {
-            applyData({ raw: c.raw, workerNames: c.workerNames || {}, fileName: c.fileName || '' }, 'import', { silent: true });
-          }
-        });
-      }
-    }).catch(function () { /* 忽略 IndexedDB 不可 */ });
+    /* 本地：优先 IndexedDB 缓存兜底（关联实时 Excel 在多房源下由用户按需对当前套使用） */
+    if (state.source === 'snapshot') {
+      idbGet(CACHE_KEY).then(function (c) {
+        var hs = c ? normalizeHouses(c) : [];
+        if (hs.length) applyData({ houses: hs }, 'import', { silent: true });
+      }).catch(function () {});
+    }
   }
 
   function applyData(parsed, source, opts) {
     opts = opts || {};
-    state.raw = parsed.raw;
-    if (parsed.workerNames && Object.keys(parsed.workerNames).length) state.workerNames = parsed.workerNames;
-    state.fileName = parsed.fileName || '';
+    var hs = normalizeHouses(parsed);
+    if (!hs.length) return;
+    /* 计算每套的 entries / stats，并保留来源标记 */
+    hs.forEach(function (h) {
+      h.entries = L.parseRows(h.rows);
+      h.stats = h.entries.length ? L.computeStats(h.entries) : null;
+    });
+    state.houses = hs;
+    if (!state.activeId || !hs.some(function (h) { return h.id === state.activeId; })) state.activeId = hs[0].id;
     state.source = source;
     state.importedAt = new Date().toISOString();
     state.filters = { type: '', q: '' };
-    if (source === 'import' || source === 'link') {
-      var payload = {
-        v: 2, raw: state.raw, workerNames: state.workerNames,
-        fileName: state.fileName, importedAt: state.importedAt
-      };
+    if (source === 'import') {
+      var payload = { v: 3, houses: hs.map(function (h) {
+        return { id: h.id, name: h.name, short: h.short, file: h.file, rows: h.rows, workerNames: h.workerNames };
+      }), importedAt: state.importedAt };
       var lsOk = lsSave(payload);
       idbSet(CACHE_KEY, payload).catch(function () {});
       state.persistOk = lsOk;
     }
     renderAll();
-    if (!opts.silent && (source === 'import' || source === 'link') && !state.persistOk) {
-      toast('数据已显示，但当前环境未能保存；刷新可能回到旧数据，建议点「关联实时 Excel」');
+    if (!opts.silent && source === 'import' && !state.persistOk) {
+      toast('数据已显示，但当前环境未能保存；刷新可能回到旧快照');
     }
+  }
+
+  /* 切换到某套房源并进入单套概览 */
+  function switchHouse(id) {
+    if (!state.houses.some(function (h) { return h.id === id; })) return;
+    state.activeId = id;
+    state.filters = { type: '', q: '' };
+    $('fSearch').value = '';
+    showTab('ov');
+    renderAll();
   }
 
   /* ============ 渲染入口 ============ */
   function renderAll() {
-    state.entries = L.parseRows(state.raw);
-    state.stats = state.entries.length ? L.computeStats(state.entries) : null;
-    if (!state.entries.length || !state.stats) {
+    var any = state.houses.some(function (h) { return h.stats; });
+    if (!any) {
       $('errBand').hidden = false;
-      $('errBand').textContent = '未解析到日志数据：请确认导入的是「东峦郡7#302装修日志.xlsx」（需包含「装修日志」工作表）。';
-      $('detailBox').innerHTML = '<div class="empty">暂无数据</div>';
+      $('errBand').textContent = '未解析到日志数据：请确认 Excel 含「装修日志」工作表。';
       return;
     }
     $('errBand').hidden = true;
+    /* 投影当前选中房源到原有渲染函数使用的 state 字段 */
+    var cur = activeHouse();
+    state.raw = cur.rows;
+    state.workerNames = cur.workerNames;
+    state.entries = cur.entries;
+    state.stats = cur.stats;
+    state.fileName = cur.file;
+
     renderPill();
+    renderHouseBar();
+    renderCompare();
     renderStatus();
     renderKpis();
     renderGantt();
@@ -711,6 +790,90 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     buildTypeSelect();
     renderDetail();
     renderFoot();
+    showTab(state.view);
+  }
+
+  /* ============ 房源切换栏 ============ */
+  function renderHouseBar() {
+    var html = state.houses.map(function (h) {
+      var s = h.stats;
+      var amt = s ? '¥' + L.fmtMoney(s.grandTotal) : '—';
+      var stage = s && s.currentType ? s.currentType + (s.byType.some(function (o) { return o.type === s.currentType && o.inProgress; }) ? ' · 进行中' : '') : '暂无记录';
+      var date = s && s.lastDate ? s.lastDate + ' 最近 · ' + s.entryCount + ' 条' : '暂无记录';
+      return '<button class="hcard' + (h.id === state.activeId && state.view !== 'cmp' ? ' on' : '') + '" data-house="' + L.escapeHtml(h.id) + '">' +
+        '<div class="hc-top"><span class="hc-name">' + L.escapeHtml(h.short) + '</span><span class="hc-tag">' +
+        (s && s.currentType ? L.escapeHtml(s.currentType) : '待开工') + '</span></div>' +
+        '<div class="hc-meta"><span class="hc-amt num">' + amt + '</span><span class="hc-stage">' + L.escapeHtml(stage) + '</span></div>' +
+        '<div class="hc-date num">' + date + '</div></button>';
+    }).join('');
+    $('houseBar').innerHTML = html;
+  }
+
+  /* ============ 三套总览对比 ============ */
+  function renderCompare() {
+    var hs = state.houses;
+    var total = 0, labor = 0, mat = 0, days = 0, count = 0;
+    var maxTotal = 1;
+    hs.forEach(function (h) {
+      var s = h.stats;
+      if (!s) return;
+      total += s.grandTotal; labor += s.laborTotal; mat += s.matTotal;
+      days += s.activeDays || 0; count += s.entryCount;
+      if (s.grandTotal > maxTotal) maxTotal = s.grandTotal;
+    });
+    total = L.round2(total); labor = L.round2(labor); mat = L.round2(mat);
+    $('cmpSummary').innerHTML =
+      '<div class="kpis"><div class="kpi hot"><div class="ic">' + ICONS.wallet + '</div>' +
+      '<div class="k-label">三套总支出</div><div class="k-val num">¥' + L.fmtMoney(total) + '</div>' +
+      '<div class="k-sub num">人工 ¥' + L.fmtMoney(labor) + ' · 材料 ¥' + L.fmtMoney(mat) + '</div></div>' +
+      '<div class="kpi"><div class="ic">' + ICONS.box + '</div><div class="k-label">在装房源</div>' +
+      '<div class="k-val num">' + hs.length + '<span class="unit">套</span></div>' +
+      '<div class="k-sub">共 ' + count + ' 条施工记录 · ' + days + ' 个有记录日</div></div>' +
+      '<div class="kpi"><div class="ic">' + ICONS.cal + '</div><div class="k-label">最近施工</div>' +
+      '<div class="k-val num" style="font-size:20px">' + (latestDate() || '—') + '</div>' +
+      '<div class="k-sub">三套中最新的一条记录日期</div></div></div>';
+
+    $('cmpGrid').innerHTML = hs.map(function (h) {
+      var s = h.stats;
+      if (!s) return '';
+      var pct = (s.grandTotal / maxTotal * 100).toFixed(1);
+      var inProg = s.byType.filter(function (o) { return o.inProgress; }).map(function (o) { return o.type; });
+      return '<div class="cmp-col" data-house="' + L.escapeHtml(h.id) + '" style="border-top-color:' + typeColor(s.currentType) + '">' +
+        '<h3>' + L.escapeHtml(h.short) + '<span>' + L.escapeHtml(s.currentType || '待开工') + (inProg.length ? ' · 进行中' : '') + '</span></h3>' +
+        '<div class="cc-amt num">¥' + L.fmtMoney(s.grandTotal) + '</div>' +
+        '<div class="cc-sub num">人工 ¥' + L.fmtMoney(s.laborTotal) + ' · 材料 ¥' + L.fmtMoney(s.matTotal) + '</div>' +
+        '<div class="cc-bar"><i style="width:' + pct + '%;background:' + typeColor(s.currentType) + '"></i></div>' +
+        '<div class="cc-row"><span>施工记录</span><b class="num">' + s.entryCount + ' 条</b></div>' +
+        '<div class="cc-row"><span>工期</span><b class="num">' + (s.spanDays || '—') + ' 天</b></div>' +
+        '<div class="cc-row"><span>最近施工</span><b class="num">' + L.fmtDateShort(s.lastDate) + '</b></div>' +
+        '<div class="cc-row"><span>当前/最近内容</span><b style="font-weight:500;max-width:150px;overflow:hidden;text-overflow:ellipsis">' +
+        L.escapeHtml((s.lastEntry && s.lastEntry.content || '—').slice(0, 14)) + '</b></div></div>';
+    }).join('');
+
+    var rows = hs.map(function (h) {
+      var s = h.stats;
+      if (!s) return '';
+      return '<tr><td class="cname" data-house="' + L.escapeHtml(h.id) + '">' + L.escapeHtml(h.name) + '</td>' +
+        '<td>' + L.escapeHtml(s.currentType || '—') + '</td>' +
+        '<td class="r num">¥' + L.fmtMoney(s.grandTotal) + '</td>' +
+        '<td class="r num">¥' + L.fmtMoney(s.laborTotal) + '</td>' +
+        '<td class="r num">¥' + L.fmtMoney(s.matTotal) + '</td>' +
+        '<td class="r num">' + s.entryCount + '</td>' +
+        '<td class="num">' + L.fmtDateShort(s.firstDate) + ' ~ ' + L.fmtDateShort(s.lastDate) + '</td>' +
+        '<td class="num">' + (s.spanDays || '—') + '</td></tr>';
+    }).join('');
+    $('cmpTable').innerHTML = '<table class="cmp"><thead><tr><th>房源</th><th>当前阶段</th><th class="r">总支出</th>' +
+      '<th class="r">人工工费</th><th class="r">材料付款</th><th class="r">记录数</th><th>工期区间</th><th>天数</th></tr></thead><tbody>' +
+      rows + '<tr class="sum"><td>合计</td><td>—</td><td class="r num">¥' + L.fmtMoney(total) + '</td>' +
+      '<td class="r num">¥' + L.fmtMoney(labor) + '</td><td class="r num">¥' + L.fmtMoney(mat) + '</td>' +
+      '<td class="r num">' + count + '</td><td colspan="2">三套合计 · 只读汇总</td></tr></tbody></table>';
+  }
+  function latestDate() {
+    var d = null;
+    state.houses.forEach(function (h) {
+      if (h.stats && h.stats.lastDate && (!d || h.stats.lastDate > d)) d = h.stats.lastDate;
+    });
+    return d;
   }
 
   function fmtStamp(iso) {
@@ -728,71 +891,79 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   function renderPill() {
     var pill = $('srcPill'), txt = $('srcText');
     pill.classList.remove('live');
-    if (state.source === 'link') {
-      txt.textContent = '实时关联：' + state.fileName + ' · 刷新自动读取最新';
-      pill.classList.add('live');
-      pill.title = '已关联磁盘上的 Excel 文件，每次打开或刷新网页都会自动重新读取该文件的最新内容（只读）';
-    } else if (state.source === 'import') {
-      txt.textContent = '已导入：' + state.fileName + ' · ' + fmtStamp(state.importedAt) + (state.persistOk ? '' : '（未保存）');
+    if (state.source === 'import') {
+      txt.textContent = '已导入本地数据 · ' + fmtStamp(state.importedAt) + (state.persistOk ? '' : '（未保存）');
       pill.classList.add('live');
       pill.title = state.persistOk
         ? '数据来自你导入的 Excel，已保存在本机，刷新仍保留（只读解析）'
-        : '数据来自你导入的 Excel，但当前打开方式未能保存，刷新会回到旧快照；建议点「关联实时 Excel」';
+        : '数据来自你导入的 Excel，但当前打开方式未能保存，刷新会回到内置快照';
     } else if (state.source === 'fetch') {
       txt.textContent = '已同步服务端最新数据';
       pill.classList.add('live');
-      pill.title = '已实时拉取服务端最新快照，绕过浏览器缓存（只读展示）';
+      pill.title = '三套房源已实时拉取服务端最新快照，绕过浏览器缓存（只读展示）';
     } else {
-      txt.textContent = '内置数据快照 · ' + fmtStamp(SNAPSHOT.generatedAt) + ' 生成';
-      pill.title = '网页内嵌的数据快照，来自 2026-12-30 的 Excel 文件；点「导入最新 Excel」或「关联实时 Excel」可更新';
+      txt.textContent = '三套内置快照 · ' + fmtStamp(SNAPSHOT.generatedAt) + ' 生成';
+      pill.title = '网页内嵌三套数据快照（7#302 / 7#806 / 10#1406）；改 Excel 后点「导入最新 Excel」或运行同步脚本刷新';
     }
+  }
+
+  /* 依据文件名把导入/关联的 Excel 匹配到对应房源；匹配不到则作用于当前选中套 */
+  function matchHouseByFile(fileName) {
+    var s = String(fileName || '');
+    for (var i = 0; i < state.houses.length; i++) {
+      var h = state.houses[i];
+      var key = h.short.replace('#', ''); /* 如 7#302 -> 7302 */
+      var key2 = h.short;                 /* 如 7#302 */
+      var key3 = h.id.replace('-', '#');  /* 7-302 -> 7#302 */
+      if (s.indexOf(key2) >= 0 || s.indexOf(key) >= 0 || s.indexOf(key3) >= 0) return h;
+    }
+    return activeHouse();
+  }
+  /* 用解析结果替换某一套的数据，并整体走持久化 */
+  function applyHouseImport(parsed, targetHouse) {
+    var hs = state.houses.map(function (h) {
+      if (h.id !== targetHouse.id) return {
+        id: h.id, name: h.name, short: h.short, file: h.file, rows: h.rows, workerNames: h.workerNames
+      };
+      return {
+        id: h.id, name: h.name, short: h.short, file: parsed.fileName || h.file,
+        rows: parsed.raw, workerNames: parsed.workerNames && Object.keys(parsed.workerNames).length ? parsed.workerNames : h.workerNames
+      };
+    });
+    state.activeId = targetHouse.id;
+    applyData({ houses: hs }, 'import');
+    toast('已导入「' + (parsed.fileName || 'Excel') + '」→ ' + targetHouse.short + ' · ' + parsed.raw.length + ' 条记录');
   }
 
   function updateLinkBtn() {
     var b = $('linkBtn');
     if (!b) return;
-    if (state.linkNeedsAuth) {
-      b.textContent = '重新连接 Excel';
-      b.title = '上次关联的文件需要重新授权读取';
-    } else if (state.source === 'link') {
-      b.textContent = '更换关联文件';
-      b.title = '当前已实时关联 Excel；点击可更换为其他文件';
-    } else {
-      b.textContent = '关联实时 Excel';
-      b.title = '选择一次 Excel 文件，以后打开/刷新网页会自动读取该文件最新内容（推荐）';
-    }
+    b.textContent = '关联实时 Excel';
+    b.title = '选择一份 Excel，按文件名自动匹配对应房源并读取最新内容';
   }
 
-  /* 通过 File System Access API 关联真实的 Excel 文件：一次授权，刷新自动重读 */
+  /* File System Access API：允许一次选多份 Excel（三套），按文件名匹配房源 */
   function linkLiveFile() {
     if (typeof window.showOpenFilePicker !== 'function') {
       toast('当前浏览器不支持「关联实时文件」，请用电脑版 Chrome / Edge 打开，或继续用「导入最新 Excel」');
       return;
     }
-    /* 已关联但仅权限过期：直接请求原句柄权限，无需重新选文件 */
-    var existing = state.linkNeedsAuth;
-    var flow = existing
-      ? existing.requestPermission({ mode: 'read' }).then(function (perm) {
-          if (perm !== 'granted') throw new Error('未获得读取权限');
-          return existing;
-        })
-      : window.showOpenFilePicker({
-          types: [{ description: 'Excel 文件', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }],
-          multiple: false
-        }).then(function (handles) { return handles && handles[0]; });
-
-    flow.then(function (handle) {
-      if (!handle) return;
-      return handle.getFile().then(function (file) {
-        return file.arrayBuffer().then(function (buf) {
-          var parsed = parseWorkbook(buf, file.name);
-          state.linkedHandle = handle;
-          state.linkNeedsAuth = null;
-          applyData(parsed, 'link');
-          return idbSet(LINK_KEY, handle).then(function () {
-            updateLinkBtn();
-            toast('已关联「' + file.name + '」· 以后刷新会自动读取最新内容');
+    window.showOpenFilePicker({
+      types: [{ description: 'Excel 文件', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }],
+      multiple: true
+    }).then(function (handles) {
+      if (!handles || !handles.length) return;
+      var done = 0;
+      handles.forEach(function (handle) {
+        handle.getFile().then(function (file) {
+          return file.arrayBuffer().then(function (buf) {
+            var parsed = parseWorkbook(buf, file.name);
+            var target = matchHouseByFile(file.name);
+            applyHouseImport(parsed, target);
+            idbSet(LINK_KEY + ':' + target.id, handle).catch(function () {});
           });
+        }).catch(function () {}).then(function () {
+          if (++done === handles.length) toast('已关联 ' + handles.length + ' 份 Excel · 可在本地刷新自动重读');
         });
       });
     }).catch(function (err) {
@@ -801,15 +972,14 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     });
   }
 
-  /* 清除本地保存的数据与关联，恢复内置快照 */
+  /* 清除本地保存的数据，恢复内置快照 */
   function resetData() {
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
-    idbDel(LINK_KEY).then(function () { return idbDel(CACHE_KEY); }).then(function () {
+    idbDel(CACHE_KEY).then(function () {
       state.linkedHandle = null;
       state.linkNeedsAuth = null;
-      applyData({ raw: SNAPSHOT.rows, workerNames: SNAPSHOT.workerNames || {}, fileName: SNAPSHOT.sourceFile }, 'snapshot');
-      updateLinkBtn();
-      toast('已恢复内置数据快照');
+      applyData({ houses: normalizeHouses(SNAPSHOT) }, 'snapshot');
+      toast('已恢复三套内置数据快照');
     });
   }
 
@@ -826,8 +996,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     var right = '开工 <b class="num">' + s.firstDate + '</b><br>最近施工 <b class="num">' + s.lastDate + '</b><br>工期第 <b class="num">' +
       s.spanDays + '</b> 天' + (gapDays > 0 ? ' · 距最近记录 <b class="num">' + gapDays + '</b> 天' : gapDays === 0 ? ' · 最近记录就在今天' : '');
 
+    var curHouse = activeHouse();
     $('statusCard').innerHTML =
-      '<div class="st-left"><div class="st-label">当 前 阶 段</div>' +
+      '<div class="st-left"><div class="st-label">' + L.escapeHtml(curHouse ? curHouse.name : '') + ' · 当 前 阶 段</div>' +
       '<div class="st-main">' + (isLive ? '<span class="pulse"></span>' : '') + L.escapeHtml(s.currentType) +
       (isLive ? ' · 进行中' : '') + '</div><div class="st-sub">' + sub + '</div></div>' +
       '<div class="st-right num">' + right + '</div>';
@@ -1032,6 +1203,8 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   function renderDetail() {
+    var chip = $('dtHouse');
+    if (chip) { var ch = activeHouse(); chip.textContent = ch ? ch.name : ''; }
     var list = filteredEntries();
     var s = state.stats;
     var labor = 0, mat = 0;
@@ -1103,8 +1276,13 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   function renderFoot() {
-    var s = state.stats;
-    $('footMeta').textContent = '数据截至 ' + s.lastDate + ' · 共 ' + s.entryCount + ' 条日志 · 快照生成于 ' + fmtStamp(SNAPSHOT.generatedAt);
+    var count = 0, last = null;
+    state.houses.forEach(function (h) {
+      if (!h.stats) return;
+      count += h.stats.entryCount;
+      if (h.stats.lastDate && (!last || h.stats.lastDate > last)) last = h.stats.lastDate;
+    });
+    $('footMeta').textContent = '三套数据截至 ' + (last || '—') + ' · 共 ' + count + ' 条日志 · 快照生成于 ' + fmtStamp(SNAPSHOT.generatedAt);
   }
 
   /* ============ Excel 导入（只读解析） ============ */
@@ -1156,12 +1334,9 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
     toast('正在解析 ' + file.name + ' …');
     file.arrayBuffer().then(function (buf) {
       var parsed = parseWorkbook(buf, file.name);
-      /* 手动导入后，清除之前的实时关联，避免下次刷新又重读旧关联文件 */
-      if (state.linkedHandle) { state.linkedHandle = null; idbDel(LINK_KEY).catch(function () {}); }
-      state.linkNeedsAuth = null;
-      applyData(parsed, 'import');
-      updateLinkBtn();
-      toast('已导入「' + file.name + '」· ' + parsed.raw.length + ' 条记录');
+      var target = matchHouseByFile(file.name);
+      idbDel(LINK_KEY + ':' + target.id).catch(function () {});
+      applyHouseImport(parsed, target);
     }).catch(function (err) {
       toast('导入失败：' + (err && err.message ? err.message : '无法解析该文件'));
     });
@@ -1178,14 +1353,26 @@ t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=xk(e,t);t.type="arra
   }
 
   function showTab(name) {
+    state.view = name;
     document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
+    $('tab-cmp').hidden = name !== 'cmp';
     $('tab-ov').hidden = name !== 'ov';
     $('tab-dt').hidden = name !== 'dt';
+    renderHouseBar(); /* 高亮当前房源 */
   }
 
   function bind() {
     document.querySelectorAll('.tab').forEach(function (b) {
       b.addEventListener('click', function () { showTab(b.dataset.tab); });
+    });
+    /* 房源切换栏 / 总览卡片 / 对比表：点击某套进入其单套概览 */
+    ['houseBar', 'cmpGrid', 'cmpTable'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('click', function (ev) {
+        var node = ev.target.closest('[data-house]');
+        if (node) switchHouse(node.dataset.house);
+      });
     });
     $('importBtn').addEventListener('click', function () { $('fileInput').click(); });
     if ($('linkBtn')) $('linkBtn').addEventListener('click', linkLiveFile);
